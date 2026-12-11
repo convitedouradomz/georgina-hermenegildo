@@ -3940,7 +3940,7 @@ body:has(#capa:not(.oculto)) #botaoMusica {
   <img src="alianca.png" alt="Aliança" class="alianca-noivos">
 
   <div>
-    <h3>André Manuel Nguenha</h3>
+    <h3>Hermenegildo</h3>
   </div>
 
 </div>
@@ -3964,7 +3964,7 @@ body:has(#capa:not(.oculto)) #botaoMusica {
               especial connosco.
           
             <p class="convite-validade">
-              <strong>Convite válido para <span id="numeroPessoas">2</span> <span id="palavraPessoa">pessoa</span></strong><br>
+              <strong>Convite válido para <span id="numeroPessoas">2</span> <span id="palavraPessoa">pessoas</span></strong><br>
               <span class="aviso-criancas">Não extensivo a crianças</span>
             </p>
           </div>
@@ -3996,7 +3996,6 @@ body:has(#capa:not(.oculto)) #botaoMusica {
 <div class="dia-numero dia-vazio"></div>
 <div class="dia-numero dia-vazio"></div>
 <div class="dia-numero dia-vazio"></div>
-<div class="dia-numero">1</div>
     <div class="dia-numero">1</div>
     <div class="dia-numero">2</div>
     <div class="dia-numero">3</div>
@@ -4031,7 +4030,7 @@ body:has(#capa:not(.oculto)) #botaoMusica {
   </div>
 </div>
 <div class="data-calendario-grande">
-  <i class="fas fa-calendar-alt"></i> 12 de Dezembro de 2026
+  <i class="fas fa-calendar-alt"></i> 16 de Janeiro de 2027
 </div>
           </div>
         </div>
@@ -4076,70 +4075,42 @@ body:has(#capa:not(.oculto)) #botaoMusica {
 
     <h2>O Programa</h2>
 
-    <div class="programa-casamento">
+      <div class="programa-casamento">
 
-      <!-- Igreja -->
+      <!-- Matrimónio -->
       <div class="evento-programa">
         <div class="icone-programa">
           <img src="igreja.png" alt="Igreja">
         </div>
-
         <div class="info-programa">
           <div class="hora-programa">10:00</div>
           <div class="titulo-programa">Matrimónio</div>
         </div>
       </div>
 
-
       <!-- Cerimónia Civil -->
       <div class="evento-programa">
         <div class="icone-programa">
           <img src="aliancas.png" alt="Cerimónia Civil">
         </div>
-
         <div class="info-programa">
           <div class="hora-programa">14:00</div>
           <div class="titulo-programa">Cerimónia Civil</div>
         </div>
       </div>
 
-
+      <!-- Copo de Água -->
+      <div class="evento-programa">
+        <div class="icone-programa">
+          <img src="tacas.png" alt="Copo de Água">
+        </div>
         <div class="info-programa">
-          <div class="hora-programa">14:00</div>
+          <div class="hora-programa">14:30</div>
           <div class="titulo-programa">Copo de Água</div>
         </div>
       </div>
 
-
-      <!-- Corte de Bolo -->
-      <div class="evento-programa">
-        <div class="icone-programa">
-          <img src="bolo.png" alt="Corte de Bolo">
-        </div>
-
-        <div class="info-programa">
-          <div class="hora-programa">14:25</div>
-          <div class="titulo-programa">Corte de Bolo</div>
-        </div>
-      </div>
-
-
-      <!-- Abertura de Sala -->
-      <div class="evento-programa">
-        <div class="icone-programa">
-          <img src="danca.png" alt="Abertura de Sala">
-        </div>
-
-        <div class="info-programa">
-          <div class="hora-programa">17:00</div>
-          <div class="titulo-programa">Abertura de Sala</div>
-        </div>
-      </div>
-
-
-
     </div>
-  </div>
 </section>
 <!-- ===== LOCALIZAÇÕES ===== -->
 <div class="locais-programa">
@@ -4598,8 +4569,7 @@ body:has(#capa:not(.oculto)) #botaoMusica {
           line-height: 1.3;
           margin-top: 8px;
         ">
-          Pedimos que evitem os tons de branco e azul,
-          reservados especialmente para a noiva e para as damas.
+          Pedimos que evitem os tons de branco, castanho, nude e creme.
         </small>
 
       </div>
@@ -5534,7 +5504,7 @@ function animarProgramaAoScroll() {
          // Função para renderizar a lista de presentes (apenas visual, sem botões)
 function renderizarListaPresentes() {
   const presentesEscolhidos = JSON.parse(localStorage.getItem("presentesEscolhidosGeorginaHermenegildo")) || [];
-  const usuarioEscolheu = localStorage.getItem("usuarioJaEscolheuGeorginaHermenegildoAndrê") === "true";
+  const usuarioEscolheu = localStorage.getItem("usuarioJaEscolheuGeorginaHermenegild") === "true";
 
   function isEscolhido(presente) {
     return presentesEscolhidos.includes(presente);
