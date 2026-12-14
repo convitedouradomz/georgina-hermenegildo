@@ -2209,6 +2209,8 @@
         visibility: hidden;
         transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
         border-top: 4px solid var(--dourado);
+        max-height: 90vh;
+        overflow-y: auto;
       }
 
       .modal-presente-elegante.ativo {
@@ -3835,7 +3837,7 @@ body:has(#capa:not(.oculto)) #botaoMusica {
       <div class="pais-coluna">
         <h3>PAIS DO NOIVO</h3>
 
-        <p>Maria Ondina do Couto</p>
+        <p>Maria Ondina Xavier do Couto</p>
 <p>José Elias Sadina</p>
       </div>
 
@@ -4178,7 +4180,7 @@ body:has(#capa:not(.oculto)) #botaoMusica {
   <h3>👗 Sugestão para Mulheres</h3>
   <img src="paletamulheres.png" alt="Paleta de cores para Mulheres" />
   <div class="aviso-dress">
-    <i class="fas fa-ban"></i> Proibido usar branco, castanho, nude e creme
+    <i class="fas fa-ban"></i> Proibido usar branco, castanho, nude, creme, verde oliva e cinzento
   </div>
   <button class="btn-fechar-modal-dress" onclick="fecharModalDress('modalDressMulheres')">Fechar</button>
 </div>
@@ -4453,13 +4455,11 @@ body:has(#capa:not(.oculto)) #botaoMusica {
 
 <div style="margin-bottom: 10px;">
   <h3 class="titulo-categoria" style="font-family: 'Playfair Display', serif; border-bottom: 2px solid #bbb; padding-bottom: 10px; margin-bottom: 15px;">
-    <img src="mobilia.png" alt="Mobília" style="width: 35px; height: auto; vertical-align: middle; margin-right: 10px;">
-    Mobília
+    <i class="fas fa-hammer" style="font-size: 1.6rem; margin-right: 10px; vertical-align: middle;"></i>
+    Material de Construção
   </h3>
-  <div id="categoria-mobilia" style="display: flex; flex-direction: column; gap: 10px;"></div>
+  <div id="categoria-construcao" style="display: flex; flex-direction: column; gap: 10px;"></div>
 </div>
-    </div>
-  </div>
 </section>
       <!-- RODAPÉ - MANUAL DO BOM CONVIDADO -->
 <section id="rodape" class="secao" style="width: 100vw; max-width: 100%; margin: 0; padding: 60px 20px; background: #4a3320; min-height: 100vh; display: flex; align-items: center; justify-content: center; left: 0; right: 0; position: relative;">
@@ -4800,10 +4800,15 @@ body:has(#capa:not(.oculto)) #botaoMusica {
             <em style="color: var(--cinza-medio)">(Titular: Lurdes Ernesto Banze)</em>
           </div>
         </div>
-
-
-      </div>
-    </div>
+        <div class="metodo-pagamento-elegante">
+          <img src="bci.png" alt="BCI" style="width: 45px; height: auto; margin-right: 18px;" />
+          <div>
+            <strong style="font-size: 1.2rem">BCI</strong><br />
+            <span style="font-size: 1.1rem">Conta: 9427536810001</span><br />
+            <span style="font-size: 1.1rem">NIB: 0800009427536810180</span><br />
+            <em style="color: var(--cinza-medio)">(Titular: Georgina)</em>
+          </div>
+        </div>
 
     <!-- POPUP MENSAGEM ENVIADA -->
     <div id="popupMensagem" class="popup-mensagem-elegante">
@@ -5483,22 +5488,21 @@ function animarProgramaAoScroll() {
       });
 
       // ========== LISTA DE PRESENTES ==========
-  const listaPresentesCompleta = {
+const listaPresentesCompleta = {
   eletrodomesticos: [
     "Máquina de lavar roupa",
     "Máquina de lavar loiça",
     "Ferro a vapor",
-    "Micro-ondas"
+    "Micro-ondas",
+    "Airfryer"
   ],
   cozinha: [
-    "Taças",
-    "Talheres",
     "Fogão",
     "Panela de pressão",
     "Loiça"
   ],
-  mobilia: [
-    "Tapetes"
+  construcao: [
+    "Material de construção"
   ]
 };
          // Função para renderizar a lista de presentes (apenas visual, sem botões)
@@ -5979,7 +5983,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const categorias = {
       eletrodomesticos: "categoria-eletrodomesticos",
       cozinha: "categoria-cozinha",
-      mobilia: "categoria-mobilia"
+      construcao: "categoria-construcao"
     };
 
     Object.keys(categorias).forEach((cat) => {
