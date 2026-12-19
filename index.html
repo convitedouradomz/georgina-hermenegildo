@@ -3837,8 +3837,8 @@ body:has(#capa:not(.oculto)) #botaoMusica {
       <div class="pais-coluna">
         <h3>PAIS DO NOIVO</h3>
 
-        <p>Maria Ondina Xavier do Couto</p>
-<p>José Elias Sadina</p>
+        <p>Maria Ondina Xavier do Couto (em memória) </p>
+<p>José Elias Sadina (em memória)  </p>
       </div>
 
     </div>
@@ -3954,8 +3954,7 @@ body:has(#capa:not(.oculto)) #botaoMusica {
  
 
       <!-- BÊNÇÃO / CONVITE PERSONALIZADO (só aparece com ?nome= no link) -->
-      <section id="bencao" class="secao">
-        <div class="conteudo-secao">
+      <section id="convite-personalizado" class="secao">        <div class="conteudo-secao">
           <h1 class="bencao-titulo">
             <strong>Celebre connosco</strong>
           </h1>
@@ -3964,8 +3963,7 @@ body:has(#capa:not(.oculto)) #botaoMusica {
               Temos a honra de convidá-lo (a)<br />
               para comemorar esta data<br />
               especial connosco.
-          
-            <p class="convite-validade">
+<p class="nome-convidado"><span id="nomeConvidadoTexto">Caro Convidado</span></p>            <p class="convite-validade">
               <strong>Convite válido para <span id="numeroPessoas">2</span> <span id="palavraPessoa">pessoas</span></strong><br>
               <span class="aviso-criancas">Não extensivo a crianças</span>
             </p>
@@ -5788,30 +5786,59 @@ function animarCalendario() {
   observer.observe(secaoSaudacao);
 }
 
-function preencherConvitePersonalizado() {
-  const params = new URLSearchParams(window.location.search);
-  const nome = params.get('nome');
-  const bencaoSecao = document.getElementById('bencao');
-  if (!bencaoSecao) return;
+// Descodifica Base64 (aceita formato de link, com - e _ , e acentos)
+function decodificarConvite(codigo) {
+  try {
+    let b64 = codigo.replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  } catch (e) {
+    return null;
+  }
+}
 
-  if (!nome) {
-    // Sem nome no link: secção fica totalmente escondida
-    bencaoSecao.style.display = 'none';
+function preencherConvitePersonalizado() {
+  const secao = document.getElementById('convite-personalizado');
+  if (!secao) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const codigo = params.get('c');
+
+  if (!codigo) {
+    secao.style.display = 'none';
     return;
   }
 
-  // Com nome no link: revela a secção
-  bencaoSecao.style.display = 'flex';
+  const texto = decodificarConvite(codigo.trim());
+  if (!texto) {
+    secao.style.display = 'none';
+    return;
+  }
 
-  const pessoas = params.get('pessoas');
+  const partes = texto.split('|');
+  const nome = (partes[0] || '').trim();
+  const numPessoas = parseInt(partes[1]) || 1;
+
+  if (!nome) {
+    secao.style.display = 'none';
+    return;
+  }
+
+  secao.style.display = 'flex';
+
   const nomeElem = document.getElementById('nomeConvidadoTexto');
   const pessoasElem = document.getElementById('numeroPessoas');
   const palavraPessoaElem = document.getElementById('palavraPessoa');
 
-  if (nomeElem) nomeElem.textContent = decodeURIComponent(nome.replace(/\+/g, ' '));
-  const numPessoas = pessoas ? parseInt(pessoas) : 1;
+  if (nomeElem) nomeElem.textContent = nome;
   if (pessoasElem) pessoasElem.textContent = numPessoas;
   if (palavraPessoaElem) palavraPessoaElem.textContent = numPessoas === 1 ? 'pessoa' : 'pessoas';
+
+  // Pré-preenche o nome no RSVP
+  const inputRsvp = document.getElementById('nomeConvidado');
+  if (inputRsvp) inputRsvp.value = nome;
 }
 
 // Chamar a função quando a página carregar
